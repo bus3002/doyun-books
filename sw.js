@@ -1,7 +1,7 @@
 /* 도윤이 동화책장 — 앱 껍데기 오프라인 캐시.
    책장(index.html)은 네트워크 우선이라 새 책이 올라오면 그대로 받고, 끊겼을 때만 캐시로 연다.
    그림은 한 번 본 것은 캐시에서 먼저 꺼낸다. */
-var CACHE = 'doyun-books-v2';
+var CACHE = 'doyun-books-v3';
 var CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -15,7 +15,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k.indexOf('doyun-books-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
